@@ -1,17 +1,50 @@
 # 🔐 Cybersecurity Lab
 
-Laboratório pessoal de estudos em Cibersegurança, criado para consolidar conhecimentos em redes, sistemas operacionais e segurança da informação por meio de estudos, simulações e atividades práticas em ambientes controlados.
+Laboratório pessoal de estudos em Cibersegurança, criado para consolidar
+conhecimentos em redes, sistemas operacionais e segurança da informação por meio
+de estudos, simulações e atividades práticas em ambientes controlados.
 
-O repositório documenta minha evolução técnica, desde os fundamentos de infraestrutura até conceitos e práticas de segurança cibernética.
+O repositório documenta minha evolução técnica, desde os fundamentos de
+infraestrutura até conceitos e práticas de segurança cibernética.
 
 ## 🎯 Objetivo
+Desenvolver uma base sólida em Cibersegurança, relacionando conceitos teóricos
+com exercícios práticos, documentando aprendizados, ferramentas utilizadas e
+resultados obtidos.
 
-Desenvolver uma base sólida em Cibersegurança, relacionando conceitos teóricos com exercícios práticos, documentando aprendizados, ferramentas utilizadas e resultados obtidos.
+## 🖥️ Ambiente do laboratório
+- **Virtualização:** Oracle VirtualBox
+- **VM Linux:** Ubuntu (cyberLab-linux)
+- **VM Windows:** Windows 10
+- **Redes:** adaptador NAT (saída para a internet) e rede interna
+  192.168.50.0/24 (comunicação entre as VMs)
+- **Simulação:** Cisco Packet Tracer (atividades do curso Cisco)
+
+| VM | Adaptador | Endereço | Tipo |
+|---|---|---|---|
+| Ubuntu | enp0s3 | 10.0.2.15/24 | NAT (DHCP) |
+| Ubuntu | enp0s8 | 192.168.50.10/24 | Rede interna |
+| Windows 10 | Ethernet | 10.0.2.15/24 | NAT (DHCP) |
+| Windows 10 | Ethernet 2 | 192.168.50.20/24 | Rede interna |
+
+```mermaid
+flowchart LR
+    UB["Ubuntu (cyberLab-linux)<br/>enp0s3: 10.0.2.15/24 NAT<br/>enp0s8: 192.168.50.10/24"]
+    WIN["Windows 10<br/>Ethernet: 10.0.2.15/24 NAT<br/>Ethernet 2: 192.168.50.20/24"]
+    INT(["Rede interna<br/>192.168.50.0/24"])
+    NAT1(["NAT do VirtualBox (Ubuntu)"])
+    NAT2(["NAT do VirtualBox (Windows)"])
+    NET((Internet))
+    UB --- INT
+    WIN --- INT
+    UB --- NAT1 --> NET
+    WIN --- NAT2 --> NET
+```
 
 ## 🧪 Trilha de estudos
 
 ### 01 — Network Fundamentals
-<text>**Status: Em andamento**</text>
+**Status:** Em andamento
 
 Estudo dos fundamentos de redes de computadores, com foco em:
 - Modelo OSI e arquitetura TCP/IP
@@ -22,44 +55,33 @@ Estudo dos fundamentos de redes de computadores, com foco em:
 - Protocolos e portas de comunicação
 - Fundamentos de infraestrutura de redes
 
-**Formação:** Cisco Networking Academy  
-**Ferramenta de simulação:** Cisco Packet Tracer
+Formação: Cisco Networking Academy · Simulação: Cisco Packet Tracer
+
+**Labs documentados:**
+- [Lab 01 – Topologia e endereçamento](01-network-fundamentals/lab-01-topologia-e-enderecamento.md)
+- [Lab 02 – Conectividade entre VMs](01-network-fundamentals/lab-02-conectividade-entre-vms.md)
+- Lab 03 – Subnetting *(em desenvolvimento)*
 
 ### 02 — Linux Fundamentals
-<text>**Status: Em desenvolvimento**</text>
+**Status:** Em desenvolvimento
 
-Fundamentos do sistema operacional Linux em ambiente Ubuntu virtualizado:
-- Estrutura de diretórios
-- Navegação pelo terminal
-- Comandos básicos
-- Usuários e permissões
-- Processos e serviços
-- Fundamentos de administração do sistema
-
-**Ambiente:** Ubuntu em máquina virtual com VirtualBox
+Fundamentos do Linux em ambiente Ubuntu virtualizado: estrutura de diretórios,
+navegação pelo terminal, comandos básicos, usuários e permissões, processos e
+serviços, fundamentos de administração do sistema.
 
 ### 03 — Network Traffic Analysis
-<text>**Status: Planejado**</text>
+**Status:** Planejado
 
 ### 04 — Vulnerability Analysis
-<text>**Status: Planejado**</text>
+**Status:** Planejado
 
 ### 05 — Blue Team Fundamentals
-<text>**Status: Planejado**</text>
+**Status:** Planejado
 
 ## 📌 Metodologia
-
-Cada atividade será documentada com:
-- Objetivo do estudo ou exercício
-- Conceitos técnicos envolvidos
-- Ferramentas utilizadas
-- Procedimentos realizados
-- Resultados e aprendizados
+Cada atividade é documentada com: objetivo, ambiente, procedimento, resultado,
+análise e problemas encontrados.
 
 ## 🔒 Ambiente e responsabilidade
-
-As atividades práticas de segurança serão realizadas exclusivamente em ambientes próprios, simulados ou autorizados, com finalidade educacional.
-
----
-
-**Este repositório representa uma jornada de aprendizado contínuo em Cibersegurança.**
+As atividades práticas de segurança são realizadas exclusivamente em ambientes
+próprios, simulados ou autorizados, com finalidade educacional.
