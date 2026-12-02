@@ -1,87 +1,19 @@
-# 🔐 Cybersecurity Lab
+# 01 — Network Fundamentals
 
-Laboratório pessoal de estudos em Cibersegurança, criado para consolidar
-conhecimentos em redes, sistemas operacionais e segurança da informação por meio
-de estudos, simulações e atividades práticas em ambientes controlados.
-
-O repositório documenta minha evolução técnica, desde os fundamentos de
-infraestrutura até conceitos e práticas de segurança cibernética.
-
-## 🎯 Objetivo
-Desenvolver uma base sólida em Cibersegurança, relacionando conceitos teóricos
-com exercícios práticos, documentando aprendizados, ferramentas utilizadas e
-resultados obtidos.
-
-## 🖥️ Ambiente do laboratório
-- **Virtualização:** Oracle VirtualBox
-- **VM Linux:** Ubuntu (cyberLab-linux)
-- **VM Windows:** Windows 10
-- **Redes:** adaptador NAT (saída para a internet) e rede interna
-  192.168.50.0/24 (comunicação entre as VMs)
-- **Simulação:** Cisco Packet Tracer (atividades do curso Cisco)
-
-| VM | Adaptador | Endereço | Tipo |
-|---|---|---|---|
-| Ubuntu | enp0s3 | 10.0.2.15/24 | NAT (DHCP) |
-| Ubuntu | enp0s8 | 192.168.50.10/24 | Rede interna |
-| Windows 10 | Ethernet | 10.0.2.15/24 | NAT (DHCP) |
-| Windows 10 | Ethernet 2 | 192.168.50.20/24 | Rede interna |
-
-```mermaid
-flowchart LR
-    UB["Ubuntu (cyberLab-linux)<br/>enp0s3: 10.0.2.15/24 NAT<br/>enp0s8: 192.168.50.10/24"]
-    WIN["Windows 10<br/>Ethernet: 10.0.2.15/24 NAT<br/>Ethernet 2: 192.168.50.20/24"]
-    INT(["Rede interna<br/>192.168.50.0/24"])
-    NAT1(["NAT do VirtualBox (Ubuntu)"])
-    NAT2(["NAT do VirtualBox (Windows)"])
-    NET((Internet))
-    UB --- INT
-    WIN --- INT
-    UB --- NAT1 --> NET
-    WIN --- NAT2 --> NET
-```
-
-## 🧪 Trilha de estudos
-
-### 01 — Network Fundamentals
 **Status:** Em andamento
 
-Estudo dos fundamentos de redes de computadores, com foco em:
-- Modelo OSI e arquitetura TCP/IP
-- Endereçamento IPv4
-- Máscaras de sub-rede e subnetting
-- Gateway padrão
-- DNS e DHCP
-- Protocolos e portas de comunicação
-- Fundamentos de infraestrutura de redes
+Fundamentos de redes aplicados no laboratório com VMs Ubuntu e Windows 10 (VirtualBox), em paralelo ao curso da Cisco Networking Academy.
 
-Formação: Cisco Networking Academy · Simulação: Cisco Packet Tracer
+## Labs
+| Lab | Tema | Status |
+|---|---|---|
+| [01](lab-01-topologia-e-enderecamento.md) | Topologia e endereçamento | Concluído |
+| [02](lab-02-conectividade-entre-vms.md) | Conectividade entre VMs | Concluído |
+| [03](lab-03-subnetting.md) | Subnetting | Concluído |
+| [04](lab-04-regra-de-firewall-icmp.md) | Regra de firewall para ICMP | Concluído |
 
-**Labs documentados:**
-- [Lab 01 – Topologia e endereçamento](01-network-fundamentals/lab-01-topologia-e-enderecamento.md)
-- [Lab 02 – Conectividade entre VMs](01-network-fundamentals/lab-02-conectividade-entre-vms.md)
-- Lab 03 – Subnetting *(em desenvolvimento)*
+## Notas de estudo
+- [Modelo OSI e TCP/IP](notas/modelo-osi-e-tcp-ip.md)
 
-### 02 — Linux Fundamentals
-**Status:** Em desenvolvimento
-
-Fundamentos do Linux em ambiente Ubuntu virtualizado: estrutura de diretórios,
-navegação pelo terminal, comandos básicos, usuários e permissões, processos e
-serviços, fundamentos de administração do sistema.
-
-### 03 — Network Traffic Analysis
-**Status:** Planejado
-
-### 04 — Vulnerability Analysis
-**Status:** Planejado
-
-### 05 — Blue Team Fundamentals
-**Status:** Planejado
-
-## 📌 Metodologia
-Cada atividade é documentada com: objetivo, ambiente, procedimento, resultado,
-análise e problemas encontrados.
-
-## 🔒 Ambiente e responsabilidade
-As atividades práticas de segurança são realizadas exclusivamente em ambientes
-próprios, simulados ou autorizados, com finalidade educacional.
+## Ferramentas
+VirtualBox, Ubuntu, Windows 10, PowerShell, Cisco Packet Tracer (atividades do curso)
