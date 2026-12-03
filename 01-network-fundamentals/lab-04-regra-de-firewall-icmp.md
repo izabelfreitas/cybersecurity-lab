@@ -1,33 +1,38 @@
-# Lab 04 – Restringindo a regra de ICMP no firewall do Windows
+# Lab 04 – Restrição de origem em uma regra do Firewall do Windows
 
 ## Objetivo
-Controlar a origem permitida para ping (ICMP) no Windows 10 usando o escopo da regra de firewall e validar o resultado com testes.
+Alterar o escopo de endereço remoto de uma regra de entrada do Firewall do Windows 10 para permitir ou bloquear solicitações de ping (ICMP) conforme a sub-rede de origem, validando o comportamento por meio de testes.
 
 ## Ambiente
-- Windows 10 (192.168.50.20/24) e Ubuntu (192.168.50.10/24), rede interna
-- Regra: "Compartilhamento de Arquivo e Impressora (Solicitação de Eco – ICMPv4-In)"
+- Windows 10 (192.168.50.20/24) e Ubuntu (192.168.50.10/24), conectados à rede interna do VirtualBox.
+- Firewall local do Windows 10.
+- Regra utilizada: “Compartilhamento de Arquivo e Impressora (Solicitação de Eco – ICMPv4-In)”.
 
 ## Procedimento
-1. Restringir o endereço remoto da regra a 192.168.50.64/26 (sub-rede 2) com `Set-NetFirewallRule -RemoteAddress`.
-2. Conferir o escopo com `Get-NetFirewallAddressFilter`.
-3. Testar do Ubuntu: `ping -c 4 192.168.50.20`.
-4. Alterar o escopo para 192.168.50.0/26 (sub-rede 1) e testar de novo.
-5. Ao final, a regra voltou ao escopo original ("Any"), restaurando a configuração padrão do laboratório.
+1. Alterar o endereço remoto permitido pela regra para `192.168.50.64/26` (segunda sub-rede calculada no Lab 03).
+2. Consultar o filtro de endereço da regra com `Get-NetFirewallAddressFilter` para verificar o escopo configurado.
+3. A partir do Ubuntu (origem `192.168.50.10`), executar `ping -c 4 192.168.50.20`.
+4. Alterar o escopo para `192.168.50.0/26` (primeira sub-rede) e repetir o teste.
+5. Ao final, restaurar o escopo original da regra (`Any`, conforme registrado durante a atividade).
+
+> Observação: os comandos foram executados no PowerShell para modificar e consultar uma regra do Firewall do Windows. Esta atividade demonstra configuração de firewall local em uma máquina virtual; não representa administração de firewall corporativo/appliance.
 
 ## Resultado
-| Escopo da regra | Resultado do ping (origem 192.168.50.10) |
-|---|---|
-| 192.168.50.64/26 | 100% de perda (pacotes descartados) |
-| 192.168.50.0/26 | 4/4 respostas, 0% de perda, TTL 128 |
+| Etapa | Escopo configurado na regra | Resultado do ping com origem 192.168.50.10 |
+|---|---|---|
+| 1 | `192.168.50.64/26` (sub-rede 2) | 4 pacotes enviados, 0 recebidos; 100% de perda. |
+| 2 | `192.168.50.0/26` (sub-rede 1) | 4/4 respostas; 0% de perda. |
+| 3 | Após a restauração do escopo original (`Any`) | 4/4 respostas; 0% de perda. |
 
 ![Testes de ping](imagens/lab-04-ping-bloqueado-e-liberado.png)
 
 ## Análise
-- A origem 192.168.50.10 pertence à sub-rede 1; quando a regra permitia apenas a sub-rede 2, o pacote foi descartado sem mensagem de erro.
-- A regra atua na camada 3 (rede): filtra por protocolo (ICMP) e endereço de origem.
-- Restringir o escopo reduz a superfície de exposição: só os endereços necessários conseguem fazer ping na máquina.
-- Em ambiente de produção, a regra permaneceria restrita à rede necessária (princípio do menor privilégio).
-- Aplicação prática do subnetting do [Lab 03](lab-03-subnetting.md) em uma regra de firewall real.
+- A origem `192.168.50.10` pertence à sub-rede `192.168.50.0/26`. Quando a regra permitia somente a sub-rede `192.168.50.64/26`, o tráfego de ICMP dessa origem não correspondia ao escopo permitido e o ping não recebeu respostas.
+- Ao alterar o escopo para `192.168.50.0/26`, a origem passou a corresponder ao intervalo permitido e o ping foi respondido.
+- A restauração para `Any` retornou a regra ao escopo amplo que havia sido observado antes do teste.
+- O exercício demonstra como o escopo por endereço de origem pode restringir o tráfego permitido por uma regra local. Em ambientes corporativos, alterações desse tipo precisam seguir a política de segurança, o processo de aprovação e a necessidade do serviço.
+- O princípio do menor privilégio orienta a permitir somente as origens necessárias, evitando escopos mais amplos do que o requerido.
+- A atividade aplica, em um cenário controlado, o cálculo de subnetting documentado no [Lab 03](lab-03-subnetting.md).
 
 ## Problemas encontrados
-Nenhum.
+Nenhum problema adicional foi registrado durante os testes.
