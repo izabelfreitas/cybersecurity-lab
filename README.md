@@ -2,7 +2,7 @@
 
 Laboratório pessoal de estudos em Cibersegurança, criado para consolidar conhecimentos em redes, sistemas operacionais e segurança da informação por meio de estudos, simulações e atividades práticas em ambientes controlados.
 
-O repositório documenta minha evolução técnica, desde os fundamentos de infraestrutura até conceitos e práticas de segurança cibernética.
+O repositório documenta minha evolução técnica, desde os fundamentos de infraestrutura até conceitos e exercícios práticos de segurança cibernética em ambientes controlados.
 
 ## 🎯 Objetivo
 Desenvolver uma base sólida em Cibersegurança, relacionando conceitos teóricos com exercícios práticos, documentando aprendizados, ferramentas utilizadas e resultados obtidos.
@@ -77,5 +77,8 @@ Cada atividade é documentada com: objetivo, ambiente, procedimento, resultado, 
 
 ## 🔒 Ambiente e responsabilidade
 As atividades práticas de segurança são realizadas exclusivamente em ambientes próprios, simulados ou autorizados, com finalidade educacional.
+
+### Escopo das atividades práticas
+Os exercícios são realizados em ambiente próprio e virtualizado. A atividade de firewall documentada nesta etapa utiliza o Firewall do Windows 10 da máquina virtual; não representa experiência profissional com administração de firewalls corporativos ou appliances.
 
 Este repositório representa uma jornada de aprendizado contínuo em Cibersegurança.
