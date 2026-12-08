@@ -1,4 +1,4 @@
-# Laboratório 02 – Configuração e Segurança de Rede Wireless
+# Laboratório 01.1 – Configuração e Segurança de Rede Wireless
 
 ## 1. Objetivo
 
